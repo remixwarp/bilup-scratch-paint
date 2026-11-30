@@ -369,6 +369,7 @@ class PaintEditor extends React.Component {
                 imageFormat={this.props.imageFormat}
                 imageId={this.props.imageId}
                 isEyeDropping={this.props.isEyeDropping}
+                modeControls={this.props.modeControls}
                 name={this.props.name}
                 rotationCenterX={this.props.rotationCenterX}
                 rotationCenterY={this.props.rotationCenterY}
@@ -412,6 +413,7 @@ PaintEditor.propTypes = {
     })).isRequired,
     onCustomFontsChanged: PropTypes.func.isRequired,
     onManageFonts: PropTypes.func,
+    modeControls: PropTypes.node,
     format: PropTypes.oneOf(Object.keys(Formats)), // Internal, up-to-date data format
     fontInlineFn: PropTypes.func,
     handleSwitchToBitmap: PropTypes.func.isRequired,

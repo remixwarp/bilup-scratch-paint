@@ -683,6 +683,8 @@ const PaintEditorLayout = props => (
                 {props.phone && props.canvas !== null ? <PhoneContextBar {...props} /> : null}
                 <div className={styles.canvasControls}>
                     {props.phone ? <ConvertButton {...props} /> : <FormatSwitch {...props} />}
+                    {/* RW: 画板编辑器切换下拉框，嵌在矢量/位图按钮右侧（由宿主传入） */}
+                    {props.modeControls || null}
                     <ZoomControls {...props} />
                 </div>
             </div>
@@ -719,6 +721,7 @@ const editorPropTypes = {
     intl: intlShape,
     isEyeDropping: PropTypes.bool,
     mode: PropTypes.string,
+    modeControls: PropTypes.node,
     name: PropTypes.string,
     onChangeTheme: PropTypes.func.isRequired,
     onDismissNoiseNotice: PropTypes.func,
