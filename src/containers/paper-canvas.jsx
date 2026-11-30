@@ -133,6 +133,7 @@ class PaperCanvas extends React.Component {
         this.importImage(format, image, rotationCenterX, rotationCenterY, imageId);
     }
     clearPaperCanvas () {
+        if (!paper.project) return;
         for (const layer of paper.project.layers) {
             if (layer.data.isRasterLayer) {
                 clearRaster();
@@ -220,6 +221,27 @@ class PaperCanvas extends React.Component {
     }
     importSvg (svg, rotationCenterX, rotationCenterY) {
         setImportingImage(true);
+
+        // RW: 多画板共用 @turbowarp/paper 全局单例。切换编辑器/造型时另一个实例
+        // 卸载调用 paper.remove() 会把全局 project 清成 null，导致这里的
+        // paper.project.importSVG 抛 "Cannot read properties of null" 使整个编辑器崩溃。
+        // 若发现 project 丢失，按当前 canvas 重新 setup 并重建图层后再导入。
+        if (!paper.project || !paper.project.root) {
+            try {
+                paper.setup(this.canvas);
+                setupLayers(this.props.format);
+                updateTheme(this.props.theme);
+            } catch (e) { /* ignore */ }
+        }
+        if (!paper.project) {
+            log.error('SVG import skipped: paper.project unavailable');
+            setImportingImage(false);
+            return;
+        }
+        if (typeof svg !== 'string') {
+            setImportingImage(false);
+            return;
+        }
 
         const paperCanvas = this;
         // Pre-process SVG to prevent parsing errors (discussion from #213)
