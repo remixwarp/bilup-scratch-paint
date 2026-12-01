@@ -103,3 +103,14 @@
     font-size: .75rem;
     white-space: nowrap;
 }
+
+
+/* RW: 浅色主题下按钮控件周围背景强制使用淡灰（对齐 Scratch 画板浅色外观）。
+   原 $ui-soft=var(--ui-secondary,#e9f1fc) 在 GUI 主题环境下会取到偏深色值。 */
+[theme="light"] .group {
+    background: #eceef0 !important;
+}
+[theme="light"] .button:hover:not(:disabled) {
+    background: #dfe2e6 !important;
+    color: #303234 !important;
+}

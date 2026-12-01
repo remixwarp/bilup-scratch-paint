@@ -743,3 +743,10 @@ $floating-shadow: 0 2px 12px rgba(0, 0, 0, .2);
 .button-text {
     width: 100%; /* Fixes button text wrapping in Edge */
 }
+
+
+/* RW: 浅色主题画板容器背景兜底为淡灰，避免继承 GUI 主题变量后偏深。 */
+[theme="light"] .editor-container {
+    color-scheme: light !important;
+    background: #f4f5f7 !important;
+}
