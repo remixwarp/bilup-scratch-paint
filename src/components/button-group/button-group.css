@@ -8,3 +8,6 @@
 [dir="rtl"] .button-group {
     margin: 0 $space 0 0;
 }
+
+/* RW-FULL: 浅色模式按钮组背景 */
+[data-paint-theme="light"] .button-group,[data-ui-theme="light"] .button-group{background:#eceef0 !important;}

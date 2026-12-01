@@ -39,7 +39,7 @@ Edited to add input-range-small
     white-space: nowrap;
     min-width: 0;
 }
-[theme="dark"] .input-form {
+[data-paint-theme="dark"] .input-form {
     background: rgb(30, 30, 30);
     border-color: rgba(255, 255, 255, 0.15);
 }
@@ -48,7 +48,7 @@ Edited to add input-range-small
     border-color: $motion-primary;
     box-shadow: 0 0 0 $grid-unit $motion-transparent;
 }
-[theme="dark"] .input-form:hover {
+[data-paint-theme="dark"] .input-form:hover {
     border-color: #333;
 }
 
@@ -56,7 +56,7 @@ Edited to add input-range-small
     width: 3rem;
     text-align: center;
 }
-[theme="dark"] .input-form:focus {
+[data-paint-theme="dark"] .input-form:focus {
     border-color: #333;
 }
 
@@ -86,4 +86,16 @@ Edited to add input-range-small
         margin: 0;
         -webkit-appearance: none;
     }
+}
+
+/* RW-FULL: 浅色模式输入框 */
+[data-paint-theme="light"] .input-form,
+[data-ui-theme="light"] .input-form {
+    background: #ffffff !important;
+    color: #303234 !important;
+    border-color: #d9dde1 !important;
+}
+[data-paint-theme="light"] .input-form:hover,
+[data-ui-theme="light"] .input-form:hover {
+    border-color: #c9cdd2 !important;
 }

@@ -8,7 +8,7 @@
     flex-direction: column;
     padding: calc(3 * $grid-unit);
 }
-[theme="dark"] .editor-container {
+[data-paint-theme="dark"] .editor-container {
     color-scheme: dark;
 }
 
@@ -80,7 +80,7 @@ $border-radius: 0.25rem;
     height: 1.25rem;
     vertical-align: middle;
 }
-[theme="dark"] .button-group-button-icon {
+[data-paint-theme="dark"] .button-group-button-icon {
     filter: brightness(1.7);
 }
 
@@ -102,7 +102,7 @@ $border-radius: 0.25rem;
     position: relative;
     overflow: visible;
 }
-[theme="dark"] .canvas-container {
+[data-paint-theme="dark"] .canvas-container {
     border-color: $form-border;
 }
 
@@ -744,9 +744,42 @@ $floating-shadow: 0 2px 12px rgba(0, 0, 0, .2);
     width: 100%; /* Fixes button text wrapping in Edge */
 }
 
-
-/* RW: 浅色主题画板容器背景兜底为淡灰，避免继承 GUI 主题变量后偏深。 */
-[theme="light"] .editor-container {
+/* RW-FULL: 浅色模式 —— mode-selector/format-switch/viewport-controls 用 $ui-soft，显式给浅色 */
+[data-paint-theme="light"] .editor-container,
+[data-ui-theme="light"] .editor-container {
     color-scheme: light !important;
     background: #f4f5f7 !important;
+}
+[data-paint-theme="light"] .mode-selector,
+[data-ui-theme="light"] .mode-selector,
+[data-paint-theme="light"] .format-switch,
+[data-ui-theme="light"] .format-switch,
+[data-paint-theme="light"] .viewport-controls,
+[data-ui-theme="light"] .viewport-controls {
+    background: #eceef0 !important;
+}
+[data-paint-theme="light"] .bitmap-button,
+[data-ui-theme="light"] .bitmap-button,
+[data-paint-theme="light"] .phone-context,
+[data-ui-theme="light"] .phone-context,
+[data-paint-theme="light"] .shape-popover,
+[data-ui-theme="light"] .shape-popover {
+    background: #ffffff !important;
+    border-color: #d9dde1 !important;
+    color: #303234 !important;
+}
+[data-paint-theme="light"] .format-option,
+[data-ui-theme="light"] .format-option,
+[data-paint-theme="light"] .shape-group-button,
+[data-ui-theme="light"] .shape-group-button {
+    color: #303234 !important;
+}
+[data-paint-theme="light"] .format-option.is-selected,
+[data-ui-theme="light"] .format-option.is-selected {
+    background: #ffffff !important;
+    color: #855cd6 !important;
+}
+[data-paint-theme="light"] .button-group-button-icon,
+[data-ui-theme="light"] .button-group-button-icon {
+    filter: none !important;
 }

@@ -259,3 +259,6 @@ $mobile-gap: .375rem;
         padding: calc(2 * $grid-unit) calc(3 * $grid-unit);
     }
 }
+
+/* RW-FULL: 浅色模式固定工具栏背景 */
+[data-paint-theme="light"] .fixed-tools,[data-ui-theme="light"] .fixed-tools{background:#eceef0 !important;}

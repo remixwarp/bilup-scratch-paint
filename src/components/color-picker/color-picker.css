@@ -38,7 +38,7 @@ body :global(.Popover) {
     color: #575E75;
     margin: 8px 8px 0 8px;
 }
-[theme="dark"] .row-header {
+[data-paint-theme="dark"] .row-header {
     color: #ccc;
 }
 
@@ -50,7 +50,7 @@ body :global(.Popover) {
     border-top: 1px solid #ddd;
     margin: 8px;
 }
-[theme="dark"] .divider {
+[data-paint-theme="dark"] .divider {
     border-color: #333;
 }
 
@@ -72,7 +72,7 @@ body :global(.Popover) {
     display: flex;
     align-items: center;
 }
-[theme="dark"] .swatch {
+[data-paint-theme="dark"] .swatch {
     border-color: $form-border;
 }
 
